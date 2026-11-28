@@ -2,7 +2,7 @@ class Prueba {
   constructor({ idprueba, cupo, horainicio, horafin, estado,
                 descripcion, imagen, categoria, zona, genero, fechaprueba,
                 fechacierre, createdat, clubes, deportes,
-                direccion, latitud, longitud } = {}) {
+                direccion, latitud, longitud, categorias } = {}) {
     this.idprueba    = idprueba
     this.cupo        = cupo
     this.horainicio  = horainicio
@@ -21,6 +21,7 @@ class Prueba {
     this.direccion   = direccion ?? null
     this.latitud     = (latitud !== undefined && latitud !== null && latitud !== '') ? Number(latitud) : null
     this.longitud    = (longitud !== undefined && longitud !== null && longitud !== '') ? Number(longitud) : null
+    this.categorias  = Array.isArray(categorias) ? categorias : (categoria ? [categoria] : [])
   }
 }
 

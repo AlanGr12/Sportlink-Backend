@@ -89,6 +89,12 @@ router.post('/', verificarToken, requiereRol('entrenador', 'club'), upload.singl
       longitud: longitud === '' ? null : longitud
     }
 
+    // Si viene una lista de turnos (batch / recurrencia), procesar con crearLoteEntrenamientos
+    if (payload.turnos) {
+      const lote = await service.crearLoteEntrenamientos(payload, req.file, req.usuario.idusuario, req.usuario.tipousuario)
+      return res.status(StatusCodes.CREATED).json(lote)
+    }
+
     const ent = await service.crearEntrenamiento(payload, req.file, req.usuario.idusuario, req.usuario.tipousuario)
     res.status(StatusCodes.CREATED).json(ent)
   } catch (error) {

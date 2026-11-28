@@ -133,12 +133,14 @@ class EntrenamientosRepository {
       const [
         iddeporte, identrenador, precio, cantidad, titulo, imagen,
         ubicacion, fechaentr, horainicio, horafin, estado, descripcion,
-        genero, nivel, direccion, latitud, longitud, id_club
+        genero, nivel, direccion, latitud, longitud, id_club,
+        id_serie, nro_sesion
       ] = args
       params = {
         iddeporte, identrenador, precio, cantidad, titulo, imagen,
         ubicacion, fechaentr, horainicio, horafin, estado, descripcion,
-        genero, nivel, direccion, latitud, longitud, id_club
+        genero, nivel, direccion, latitud, longitud, id_club,
+        id_serie, nro_sesion
       }
     }
 
@@ -172,7 +174,9 @@ class EntrenamientosRepository {
         direccion: dir,
         latitud: lat,
         longitud: lng,
-        id_club: params.id_club ?? null
+        id_club: params.id_club ?? null,
+        id_serie: params.id_serie ?? null,
+        nro_sesion: params.nro_sesion ?? null
       })
       .select(SELECT_ENTRENAMIENTO_QUERY)
       .single()

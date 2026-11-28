@@ -1,5 +1,5 @@
 export default class Entrenamiento {
-  constructor({ identrenamientos, iddeporte, identrenador, precio, cantidad, titulo, imagen, ubicacion, fechaentr, horainicio, horafin, estado, descripcion, genero, nivel, createdat, updatedat, deportes, entrenadores, direccion, latitud, longitud, id_club, clubes } = {}) {
+  constructor({ identrenamientos, iddeporte, identrenador, precio, cantidad, titulo, imagen, ubicacion, fechaentr, horainicio, horafin, estado, descripcion, genero, nivel, createdat, updatedat, deportes, entrenadores, direccion, latitud, longitud, id_club, clubes, id_serie, nro_sesion } = {}) {
     this.identrenamientos = identrenamientos
     this.iddeporte = iddeporte
     this.identrenador = identrenador
@@ -24,5 +24,7 @@ export default class Entrenamiento {
     this.direccion = direccion ?? null
     this.latitud = (latitud !== undefined && latitud !== null && latitud !== '') ? Number(latitud) : null
     this.longitud = (longitud !== undefined && longitud !== null && longitud !== '') ? Number(longitud) : null
+    this.id_serie = id_serie ?? null
+    this.nro_sesion = nro_sesion ?? null
   }
 }

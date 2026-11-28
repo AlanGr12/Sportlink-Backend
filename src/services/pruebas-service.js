@@ -131,7 +131,8 @@ class PruebasService {
       fechacierre,
       dir,
       lat,
-      lng
+      lng,
+      data.categorias ?? null
     )
 
     // Intentar crear evento en el calendario del Club (no interrumpe si falla)

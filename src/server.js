@@ -32,6 +32,7 @@ import adjuntosRoutes from './routes/adjuntos-routes.js'
 import vinculacionesRoutes from './routes/vinculaciones-routes.js'
 import recomendacionesClubRoutes from './routes/recomendaciones-club-routes.js'
 import adminController from './controllers/admin-controller.js'
+import sedesRoutes from './routes/sedes-routes.js'
 import { iniciarRecordatorios } from './services/recordatorios-service.js'
 
 const app = express()
@@ -68,6 +69,7 @@ app.use('/api/adjuntos', adjuntosRoutes)
 app.use('/api/vinculaciones', vinculacionesRoutes)
 app.use('/api/recomendaciones-club', recomendacionesClubRoutes)
 app.use('/api/admin', adminController)
+app.use('/api/sedes', sedesRoutes)
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`)
   iniciarRecordatorios()

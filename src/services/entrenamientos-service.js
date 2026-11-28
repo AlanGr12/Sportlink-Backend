@@ -6,6 +6,7 @@ import chatRepository from '../repositories/chat-repository.js'
 import eventos from './notificaciones-eventos-service.js'
 import VinculacionesRepository from '../repositories/vinculaciones-repository.js'
 import moderacionRepository from '../repositories/moderacion-repository.js'
+import { randomUUID } from 'crypto'
 
 export const MAX_TITULO_ENTRENAMIENTO = 45
 
@@ -167,7 +168,9 @@ class EntrenamientosService {
       dir,
       lat,
       lng,
-      idClub
+      idClub,
+      data.id_serie ?? null,
+      data.nro_sesion ?? null
     )
 
     // Intentar crear evento en el calendario del entrenador (no interrumpe si falla)
@@ -219,6 +222,58 @@ class EntrenamientosService {
     eventos.nuevaActividad('entrenamiento', entrenamiento.identrenamientos)
 
     return entrenamiento
+  }
+
+  /**
+   * crearLoteEntrenamientos
+   * Crea múltiples entrenamientos (turnos o semanas recurrentes) compartiendo la misma imagen y configuración base.
+   */
+  async crearLoteEntrenamientos(data, archivo, idusuario, tipousuario) {
+    const { turnos, ...baseData } = data || {}
+    let listaTurnos = []
+    if (typeof turnos === 'string') {
+      try {
+        listaTurnos = JSON.parse(turnos)
+      } catch {
+        listaTurnos = []
+      }
+    } else if (Array.isArray(turnos)) {
+      listaTurnos = turnos
+    }
+
+    if (!listaTurnos || listaTurnos.length === 0) {
+      throw { status: 400, message: 'Se debe proporcionar al menos un turno o fecha para crear en lote.' }
+    }
+
+    // Subir la imagen una sola vez
+    let imagenUrl = baseData.imagen
+    if (archivo) {
+      imagenUrl = await this.repository.subirImagenEntrenamientoAsync(archivo)
+    }
+
+    if (!imagenUrl) throw { status: 400, message: 'La imagen es obligatoria' }
+
+    const idSerie = listaTurnos.length > 1 ? randomUUID() : null
+    const creados = []
+
+    for (let i = 0; i < listaTurnos.length; i++) {
+      const t = listaTurnos[i]
+      const payloadTurno = {
+        ...baseData,
+        imagen: imagenUrl,
+        fechaentr: t.fechaentr || baseData.fechaentr,
+        horainicio: t.horainicio || baseData.horainicio,
+        horafin: t.horafin || baseData.horafin,
+        cantidad: t.cantidad != null ? Number(t.cantidad) : (baseData.cantidad != null ? Number(baseData.cantidad) : 1),
+        id_serie: idSerie,
+        nro_sesion: i + 1
+      }
+
+      const nuevo = await this.crearEntrenamiento(payloadTurno, null, idusuario, tipousuario)
+      creados.push(nuevo)
+    }
+
+    return { id_serie: idSerie, total: creados.length, entrenamientos: creados }
   }
 
   async crearEntrenamientoAsync(data, archivo, idusuario, tipousuario) {

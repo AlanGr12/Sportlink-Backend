@@ -95,12 +95,12 @@ class PruebasRepository {
       const [
         idclub, iddeporte, cupo, horainicio, horafin, estado,
         descripcion, imagen, categoria, zona, genero,
-        fechaprueba, fechacierre, direccion, latitud, longitud
+        fechaprueba, fechacierre, direccion, latitud, longitud, categorias
       ] = args
       params = {
         idclub, iddeporte, cupo, horainicio, horafin, estado,
         descripcion, imagen, categoria, zona, genero,
-        fechaprueba, fechacierre, direccion, latitud, longitud
+        fechaprueba, fechacierre, direccion, latitud, longitud, categorias
       }
     }
 
@@ -132,7 +132,8 @@ class PruebasRepository {
         fechacierre: params.fechacierre,
         direccion: dir,
         latitud: lat,
-        longitud: lng
+        longitud: lng,
+        categorias: params.categorias ?? null
       })
       .select(SELECT_PRUEBA_QUERY)
       .single()
